@@ -46,7 +46,7 @@ def _job(cfg, source, target, seed):
     key = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:10]
     name = f"{source}__{target}__seed{seed}"
     out_path = Path(f"/cache/results/{cfg['run_name']}-{key}/{name}.json")
-    volume.reload()
+    # volume.reload()
     if out_path.exists():
         print("found cached result, not recomputing")
         return json.loads(out_path.read_text())
@@ -76,8 +76,9 @@ def _job(cfg, source, target, seed):
     volume.commit()
     return result
 
-
-COMMON = dict(image=image, cpu=CPU, memory=MEM_GIB * 1024, volumes={"/cache": volume})
+COMMON = dict(image=image, cpu=CPU, memory=MEM_GIB * 1024, volumes={"/cache": volume},
+              single_use_containers=True)  # fresh container and volume view for every job
+# COMMON = dict(image=image, cpu=CPU, memory=MEM_GIB * 1024, volumes={"/cache": volume})
 SHORT_S, LONG_S = 2 * 3600, 6 * 3600  # hard limits: they bound the cost of one job
 
 
