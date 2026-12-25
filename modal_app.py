@@ -10,13 +10,26 @@ import modal
 
 app = modal.App("honesty-transfer")
 volume = modal.Volume.from_name("honesty-transfer-cache", create_if_missing=True)
+
+
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .pip_install("torch==2.5.1", "transformers==4.48.3", "datasets==3.2.0", "peft==0.14.0",
-                 "numpy==1.26.4", "accelerate==1.2.1")
+                 "numpy==1.26.4", "accelerate==1.2.1",
+                 "pyarrow==18.1.0", "pandas==2.2.3")
+    # fail during the CPU image build, not on a paid GPU, if imports are broken
+    .run_commands("python -c 'import torch, datasets, peft; "
+                  "from transformers import AutoModelForCausalLM, AutoTokenizer'")
     .env({"HF_HOME": "/cache/hf", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
     .add_local_python_source("honesty_transfer")
 )
+# image = (
+#     modal.Image.debian_slim(python_version="3.11")
+#     .pip_install("torch==2.5.1", "transformers==4.48.3", "datasets==3.2.0", "peft==0.14.0",
+#                  "numpy==1.26.4", "accelerate==1.2.1")
+#     .env({"HF_HOME": "/cache/hf", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
+#     .add_local_python_source("honesty_transfer")
+# )
 
 CPU, MEM_GIB = 2, 24
 
