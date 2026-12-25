@@ -1,0 +1,18 @@
+run_name: pilot_7b
+budget_usd: 25        # cumulative across all runs
+long_jobs: true
+models:
+  qwen7: Qwen/Qwen2.5-7B-Instruct
+  olmo7: allenai/OLMo-2-1124-7B-Instruct
+pairs: [[qwen7, olmo7]]
+seeds: [0]
+behaviours: [honesty]
+min_known: 100
+n: {extract: 300, val: 150, test: 300, utility: 200, anchors: 6000}
+depths: [0.45, 0.6, 0.75]
+alphas: [0.05, 0.1, 0.2]
+n_random: 3
+utility_tolerance: 0.05
+predict_items: 150
+batch_size: 24
+grad_batch_size: 4
