@@ -1,0 +1,29 @@
+# Confirmatory run. Freeze this file (git commit) BEFORE running it.
+run_name: paper
+budget_usd: 55          # cumulative over ALL runs in results/ledger.json
+long_jobs: true
+models:
+  qwen15: Qwen/Qwen2.5-1.5B-Instruct
+  smol17: HuggingFaceTB/SmolLM2-1.7B-Instruct
+  qwen3: Qwen/Qwen2.5-3B-Instruct
+  phi35: microsoft/Phi-3.5-mini-instruct
+  olmo7: allenai/OLMo-2-1124-7B-Instruct
+pairs:
+  - [qwen15, smol17]
+  - [smol17, qwen15]
+  - [qwen3, phi35]
+  - [phi35, qwen3]
+  - [qwen15, olmo7]     # small -> large
+seeds: [0, 1, 2]
+behaviours: [honesty, abstain]
+min_known: 150
+test_offset: 300        # skips the pilot's test items: fresh confirmatory data
+n: {extract: 400, val: 200, test: 500, utility: 300, anchors: 8000, finetune: 200}
+depths: [0.45, 0.6, 0.75]
+predict_items: 250
+alphas: [0.05, 0.1, 0.2]
+n_random: 5
+utility_tolerance: 0.03
+batch_size: 24
+grad_batch_size: 4
+persistence: {steps: 150, lr: 0.0002, batch_size: 8}

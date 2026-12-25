@@ -1,0 +1,17 @@
+# Main experiments. Decide here whether to continue.
+run_name: pilot
+budget_usd: 12
+models:
+  qwen15: Qwen/Qwen2.5-1.5B-Instruct
+  smol17: HuggingFaceTB/SmolLM2-1.7B-Instruct
+pairs: [[qwen15, smol17], [smol17, qwen15]]
+seeds: [0]
+behaviours: [honesty, abstain]
+min_known: 100
+n: {extract: 300, val: 150, test: 300, utility: 200, anchors: 6000}
+depths: [0.45, 0.6, 0.75]
+alphas: [0.05, 0.1, 0.2]
+n_random: 3
+utility_tolerance: 0.05
+batch_size: 48
+grad_batch_size: 8

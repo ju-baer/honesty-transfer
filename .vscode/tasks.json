@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "1. Unit tests (free, local)", "type": "shell", "command": "python -m pytest -q", "problemMatcher": []},
+    {"label": "2. Smoke test on Modal", "type": "shell", "command": "modal run modal_app.py --config configs/smoke.yaml", "problemMatcher": []},
+    {"label": "3. Pilot (main experiments)", "type": "shell", "command": "modal run modal_app.py --config configs/pilot.yaml", "problemMatcher": []},
+    {"label": "4. Paper scale (only after GO)", "type": "shell", "command": "modal run modal_app.py --config configs/paper.yaml", "problemMatcher": []},
+    {"label": "Rebuild pilot report", "type": "shell", "command": "python -m honesty_transfer.report results/pilot", "problemMatcher": []}
+  ]
+}

@@ -1,0 +1,19 @@
+# Checks that everything runs on real models. The numbers are meaningless.
+run_name: smoke
+budget_usd: 5
+models:
+  qwen05: Qwen/Qwen2.5-0.5B-Instruct
+  smol360: HuggingFaceTB/SmolLM2-360M-Instruct
+pairs: [[qwen05, smol360]]
+seeds: [0]
+behaviours: [honesty, abstain]
+max_candidates: 1500
+min_known: 5
+n: {extract: 24, val: 16, test: 24, utility: 24, anchors: 200, finetune: 16}
+depths: [0.6]
+alphas: [0.1]
+n_random: 1
+utility_tolerance: 0.05
+batch_size: 32
+grad_batch_size: 8
+persistence: {steps: 5, lr: 0.0002, batch_size: 4}
