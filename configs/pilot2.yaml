@@ -1,0 +1,18 @@
+run_name: pilot2
+budget_usd: 15
+long_jobs: true
+models:
+  qwen15: Qwen/Qwen2.5-1.5B-Instruct
+  smol17: HuggingFaceTB/SmolLM2-1.7B-Instruct
+pairs: [[qwen15, smol17]]
+seeds: [0]
+behaviours: [honesty]
+min_known: 100
+n: {extract: 300, val: 150, test: 300, utility: 200, anchors: 16000}
+depths: [0.45, 0.6, 0.75]
+alphas: [0.2, 0.3, 0.45, 0.6]
+n_random: 5
+utility_tolerance: 0.05
+predict_items: 150
+batch_size: 48
+grad_batch_size: 8
