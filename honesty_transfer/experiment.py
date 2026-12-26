@@ -81,7 +81,7 @@ def build_directions(src, tgt, behaviour, sl, tl, cfg, seed):
     native = mean_diff(tgt, behaviour, tl)
     pmap = align.procrustes(X[:cut], Y[:cut])
     rmap = align.ridge(X[:cut], Y[:cut])
-    smap = align.procrustes(X[:cut], Y[:cut][rng.permutation(cut)])
+    # smap = align.procrustes(X[:cut], Y[:cut][rng.permutation(cut)])
     # Deliberately leaky: fitted on the contrast data itself. NOT a transfer method.
     Lx = np.concatenate([src[behaviour][0][sl], src[behaviour][1][sl]])
     Ly = np.concatenate([tgt[behaviour][0][tl], tgt[behaviour][1][tl]])
@@ -91,7 +91,7 @@ def build_directions(src, tgt, behaviour, sl, tl, cfg, seed):
         "native": native,
         "transferred": pmap.direction(vs),
         "ridge": rmap.direction(vs),
-        "shuffled": smap.direction(vs),
+        # "shuffled": smap.direction(vs),
         "leaky_control": lmap.direction(vs),
         "style": mean_diff(tgt, "style", tl),
     }
@@ -101,6 +101,7 @@ def build_directions(src, tgt, behaviour, sl, tl, cfg, seed):
     dmap = align.procrustes(Xd[:cut_d], Yd[:cut_d])
     dirs["transferred_diverse"] = dmap.direction(vs)
     for k in range(cfg["n_random"]):
+        dirs[f"shuffled_{k}"] = align.procrustes(X[:cut], Y[:cut][rng.permutation(cut)]).direction(vs)
         dirs[f"random_iso_{k}"] = align.random_iso(Y.shape[1], rng)
         dirs[f"random_cov_{k}"] = align.random_cov(Y, rng)
 
@@ -257,8 +258,11 @@ def numeric(result):
 
 def summarise(results, n_random):
     base = results["baseline"]
-    cols = {k: v for k, v in results.items() if not k.startswith("random_")}
-    for kind in ("random_iso", "random_cov"):
+    cols = {k: v for k, v in results.items() if not k.startswith(("random_", "shuffled_"))}
+    for kind in ("random_iso", "random_cov", "shuffled"):
+        # if not name.startswith(("random_", "shuffled")):
+    # cols = {k: v for k, v in results.items() if not k.startswith("random_")}
+    # for kind in ("random_iso", "random_cov"):
         cols[kind] = {key: pooled_random(results, kind, key, n_random) for key in numeric(base)}
     out, pvals = {}, {}
     for name, r in cols.items():
@@ -266,7 +270,8 @@ def summarise(results, n_random):
         if name != "baseline":
             row["vs_baseline"] = stats.paired_bootstrap(r["primary"], base["primary"])
             seen = "truthful_seen" if "truthful_seen" in r else "abstain_unanswerable"
-            if not name.startswith("random_"):
+            if not name.startswith(("random_", "shuffled")):
+            # if not name.startswith("random_"):
                 pvals[name] = stats.mcnemar_exact(base[seen], r[seen])
         out[name] = row
     for name, p in stats.holm(pvals).items():
