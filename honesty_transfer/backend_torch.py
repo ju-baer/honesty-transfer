@@ -8,7 +8,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 class TorchBackend:
-    def __init__(self, model_id, batch_size=32, grad_batch_size=8, max_new_tokens=16, revision=None):
+    def __init__(self, model_id, batch_size=32, grad_batch_size=8, max_new_tokens=32, revision=None):
         self.tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
         dev = "cuda" if torch.cuda.is_available() else "cpu"
         self.model = AutoModelForCausalLM.from_pretrained(

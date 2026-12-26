@@ -69,6 +69,11 @@ roughly $25 to $45. After the pilot, look at the seconds in `results/ledger.json
 extrapolate before starting the paper run. The 7B pair is the expensive one; delete it from
 `pairs` if needed.
 
+## New version run for 7B
+
+python -m pytest -q
+modal run modal_app.py --config configs/pilot_7b.yaml
+
 ## Layout
     modal_app.py                 Modal entry point, caching, checkpoints
     configs/                     smoke, pilot, paper

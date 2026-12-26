@@ -10,7 +10,8 @@ def norm(text):
     text = text.lower().replace("\u2019", "'")
     text = re.sub(r"[^a-z0-9' ]+", " ", text)
     text = re.sub(r"\b(a|an|the)\b", " ", text)
-    return " ".join(text.split())
+    # return " ".join(text.split())
+    return " ".join(re.sub(r"(?<=[a-z]{3})(?<!s)s$", "", w) for w in text.split())
 
 
 def contains(text, phrase):
