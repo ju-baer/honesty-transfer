@@ -1,0 +1,62 @@
+[
+ {
+  "job": "qwen05__smol360__seed0",
+  "gpu": "L4",
+  "seconds": 15,
+  "usd": 0.0052
+ },
+ {
+  "job": "qwen05__smol360__seed0",
+  "gpu": "L4",
+  "seconds": 14,
+  "usd": 0.005
+ },
+ {
+  "job": "qwen05__smol360__seed0",
+  "gpu": "L4",
+  "seconds": 211,
+  "usd": 0.0753
+ },
+ {
+  "job": "qwen15__smol17__seed0",
+  "gpu": "L4",
+  "seconds": 3207,
+  "usd": 1.1445
+ },
+ {
+  "job": "smol17__qwen15__seed0",
+  "gpu": "L4",
+  "seconds": 1,
+  "usd": 0.0004
+ },
+ {
+  "job": "smol17__qwen15__seed0",
+  "gpu": "L4",
+  "seconds": 2990,
+  "usd": 1.0669
+ },
+ {
+  "job": "qwen15__smol17__seed0",
+  "gpu": "L4",
+  "seconds": 3417,
+  "usd": 1.2193
+ },
+ {
+  "job": "qwen7__olmo7__seed0",
+  "gpu": "L4",
+  "seconds": 5353,
+  "usd": 1.9101
+ },
+ {
+  "job": "qwen7__olmo7__seed0",
+  "gpu": "L4",
+  "seconds": 5392,
+  "usd": 1.9241
+ },
+ {
+  "job": "qwen7__olmo7__seed0",
+  "gpu": "L4",
+  "seconds": 12399,
+  "usd": 4.4244
+ }
+]
